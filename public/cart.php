@@ -59,6 +59,9 @@ pageStart('カート');
 </article>
 <?php endforeach; $shipping = shippingFee($subtotal); ?>
 <section class="summary">
+    <?php if ($subtotal < 5000): ?>
+    <p>あと<?= yen(5000 - $subtotal) ?>で送料無料</p>
+    <?php endif; ?>
     <p>商品合計 <b><?= yen($subtotal) ?></b></p>
     <p>送料 <b><?= yen($shipping) ?></b></p>
     <p>お支払い合計 <strong><?= yen($subtotal + $shipping) ?></strong></p>
